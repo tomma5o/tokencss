@@ -1,0 +1,24 @@
+{
+  "name": "tokencss",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "tokencss": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./preset": "./node_modules/@tokencss/core/preset/token.config.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@tokencss/core": "workspace:*"
+  }
+}

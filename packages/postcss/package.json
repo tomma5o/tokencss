@@ -15,8 +15,8 @@
     "./dist/index.js": "./dist/index.js"
   },
   "scripts": {
-    "dev": "esbuild src/index.ts src/config.ts --outdir=dist --target=es2020 --format=esm --platform=node --watch",
-    "build": "esbuild src/index.ts src/config.ts --outdir=dist --target=es2020 --format=esm --platform=node"
+    "dev": "vite build --watch",
+    "build": "vite build"
   },
   "devDependencies": {
     "postcss": "^8.4.5"
@@ -30,5 +30,6 @@
     "@tokencss/core": "workspace:*",
     "magic-string": "^0.25.7",
     "postcss-value-parser": "^4.2.0"
-  }
+  },
+  "deprecated": "Deprecated: use the tokencss CLI (npx tokencss build) to generate a tokens.css file instead."
 }

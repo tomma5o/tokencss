@@ -18,5 +18,6 @@
     "astro-integration",
     "astro-component",
     "css"
-  ]
+  ],
+  "deprecated": "Deprecated: use the tokencss CLI (npx tokencss build) to generate a tokens.css file instead."
 }

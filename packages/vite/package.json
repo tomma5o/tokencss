@@ -12,5 +12,6 @@
   "dependencies": {
     "@tokencss/postcss": "^0.0.5",
     "postcss-preset-env": "^7.2.3"
-  }
+  },
+  "deprecated": "Deprecated: use the tokencss CLI (npx tokencss build) to generate a tokens.css file instead."
 }

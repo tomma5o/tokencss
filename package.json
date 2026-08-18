@@ -5,23 +5,28 @@
   "scripts": {
     "version": "changeset version && pnpm install --no-frozen-lockfile",
     "release": "pnpm build && changeset publish",
-    "test": "tsm node_modules/uvu/bin.js packages test -i fixtures -i test-utils.ts",
+    "test": "vitest run",
+    "lint": "oxlint .",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "typecheck": "tsc --noEmit",
     "dev": "pnpm --filter tokencss-vscode run dev",
     "build": "pnpm -r run build"
   },
   "devDependencies": {
-    "esbuild": "^0.14.11",
-    "tsm": "^2.2.1",
-    "uvu": "^0.5.3"
+    "@changesets/cli": "^2.27.9",
+    "@types/node": "^20.11.0",
+    "oxfmt": "^0.17.0",
+    "oxlint": "^1.17.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.2.1",
+    "vitest": "^3.2.4"
   },
   "engines": {
-    "node": "^14.18.0 || >=16.12.0",
-    "pnpm": ">=7.9.5"
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
   },
-  "packageManager": "pnpm@7.9.5",
-  "dependencies": {
-    "@changesets/cli": "^2.21.1"
-  },
+  "packageManager": "pnpm@10.14.0",
   "pnpm": {
     "peerDependencyRules": {
       "ignoreMissing": [

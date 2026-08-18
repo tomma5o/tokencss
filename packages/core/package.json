@@ -10,8 +10,8 @@
     "./preset": "./preset/token.config.json"
   },
   "scripts": {
-    "dev": "esbuild src/index.ts src/css.ts src/categorize.ts src/tokens.ts --outdir=dist --target=es2020 --format=esm --platform=node --watch",
-    "build": "esbuild src/index.ts src/css.ts src/categorize.ts src/tokens.ts --outdir=dist --target=es2020 --format=esm --platform=node"
+    "dev": "vite build --watch",
+    "build": "vite build"
   },
   "dependencies": {
     "dlv": "^1.1.3"

@@ -1,2 +1,2 @@
 import type { Plugin } from "vite";
-export default function tokencss(): Plugin; 
+export default function tokencss(): Plugin;

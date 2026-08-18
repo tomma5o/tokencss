@@ -1,13 +1,12 @@
-import tokens from './fixtures/scales/token.config.json';
-import { resolveTokens } from '../src/tokens';
-import { serializeTokensToCSS } from '../src/css';
+import tokens from "./fixtures/scales/token.config.json";
+import { resolveTokens } from "../src/tokens";
+import { serializeTokensToCSS } from "../src/css";
 
-import { test } from 'uvu';
-import * as assert from 'uvu/assert';
+import { expect, test } from "vitest";
 
-test('css', () => {
-    const output = serializeTokensToCSS(resolveTokens(tokens));
-    assert.equal(output, `:root {
+test("css", () => {
+  const output = serializeTokensToCSS(resolveTokens(tokens));
+  expect(output).toBe(`:root {
   --color-gray-0: #f8f9fa;
   --color-gray-0-rgb: 248, 249, 250;
   --color-gray-1: #f1f3f5;
@@ -307,9 +306,9 @@ test('css', () => {
   --radius-2xl: 1rem;
   --radius-3xl: 1.5rem;
   --radius-full: 9999px;
-  --font-sans: system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
   --font-serif: ui-serif, serif;
-  --font-mono: \"Dank Mono\", \"Operator Mono\", Inconsolata, \"Fira Mono\", ui-monospace, \"SF Mono\", Monaco, \"Droid Sans Mono\", \"Source Code Pro\", monospace;
+  --font-mono: "Dank Mono", "Operator Mono", Inconsolata, "Fira Mono", ui-monospace, "SF Mono", Monaco, "Droid Sans Mono", "Source Code Pro", monospace;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-default: 1rem;
@@ -370,6 +369,4 @@ test('css', () => {
   --easing-back-in-out: cubic-bezier(0.68, -0.6, 0.32, 1.6);
   --tokencss: 1;
 }`);
-})
-
-test.run()
+});
