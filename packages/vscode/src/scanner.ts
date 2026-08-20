@@ -2,9 +2,8 @@ import * as vscode from "vscode";
 import postcss from "postcss";
 // @ts-expect-error
 import safe from "postcss-safe-parser";
-// @ts-expect-error
-import env from "postcss-preset-env";
-import tokencss from "@tokencss/postcss";
+import valueParser from "postcss-value-parser";
+import { categorize, resolveTokensByScale } from "@tokencss/core";
 import { parse, walk } from "ultrahtml";
 
 import { isMarkupDoc, isStyleDoc } from "./utils";
@@ -111,31 +110,29 @@ export class Scanner {
   ): Promise<Token[]> {
     const scanned = new Set<string>();
     const tokens: Token[] = [];
-    await postcss([
-      env({
-        stage: 3,
-        features: {
-          "nesting-rules": true,
-        },
-      }),
-      tokencss({
-        config: this.#config,
-        onToken(t: any) {
-          const key = `${t.scale}:${t.value}`;
-          if (scanned.has(key)) return;
-          if (offset) {
-            const { start, end } = t.range;
-            if (start.line === 1) {
-              start.column += offset.column;
-            }
-            start.line += offset.line;
-            end.line += offset.line;
-          }
-          tokens.push(t);
-          scanned.add(key);
-        },
-      }),
-    ]).process(text, { parser: safe, from: "" });
+    const scales = resolveTokensByScale(this.#config);
+
+    const root = postcss().process(text, { parser: safe, from: "" }).root;
+    root.walkDecls((decl) => {
+      const { nodes } = valueParser(decl.value);
+      valueParser.walk(nodes, (node) => {
+        if (node.type !== "word") return;
+        const scale = categorize(decl.prop, node.value, { scales });
+        if (!scale || !scales[scale]?.[node.value]) return;
+        const key = `${scale}:${node.value}`;
+        if (scanned.has(key)) return;
+        scanned.add(key);
+        const range = decl.rangeBy({ word: node.value, index: node.sourceIndex });
+        const start = { line: range.start.line, column: range.start.column - 1 };
+        const end = { line: range.end.line, column: range.end.column - 1 };
+        if (offset) {
+          if (start.line === 1) start.column += offset.column;
+          start.line += offset.line;
+          end.line += offset.line;
+        }
+        tokens.push({ scale, value: node.value, range: { start, end } });
+      });
+    });
     return tokens;
   }
 }

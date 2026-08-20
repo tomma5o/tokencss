@@ -12,11 +12,10 @@ const { color } = Astro.props;
 
 <style define:vars={tokens({ color: `${color}.6` })}>
   .box {
-    --size: 4xl;
     background: var(--color);
-    width: var(--size);
-    height: var(--size);
-    box-shadow: xl;
-    border-radius: lg;
+    width: var(--size-4xl);
+    height: var(--size-4xl);
+    box-shadow: var(--shadow-xl);
+    border-radius: var(--radius-lg);
   }
 </style>

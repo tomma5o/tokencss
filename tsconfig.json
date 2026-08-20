@@ -3,11 +3,6 @@
   "compilerOptions": {
     "paths": {
       "@tokencss/core": ["./packages/core/src/index.ts"],
-      "@tokencss/postcss": ["./packages/postcss/src/index.ts"],
-      "@proload/core": ["./packages/postcss/node_modules/@proload/core/lib/index.d.ts"],
-      "@proload/plugin-json": [
-        "./packages/postcss/node_modules/@proload/plugin-json/lib/index.d.ts",
-      ],
     },
   },
   "include": ["packages/*/src", "packages/*/test"],

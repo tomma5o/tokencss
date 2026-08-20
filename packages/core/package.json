@@ -11,7 +11,8 @@
   },
   "scripts": {
     "dev": "vite build --watch",
-    "build": "vite build"
+    "build": "vite build",
+    "prepublishOnly": "vite build"
   },
   "dependencies": {
     "dlv": "^1.1.3"

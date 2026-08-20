@@ -1,6 +1,7 @@
 import { categorize } from "./categorize.js";
 import { pathToVarName } from "./css.js";
 export * from "./categorize.js";
+export * from "./config.js";
 export * from "./tokens.js";
 export * from "./css.js";
 

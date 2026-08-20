@@ -270,9 +270,9 @@ Color tokens also emit a `-rgb` companion (`--color-blue-6-rgb: 34, 139, 230`) f
 
 Breakpoint tokens are emitted as `--media-{name}` variables for use with `@media` via PostCSS or custom tooling.
 
-## Legacy: PostCSS / Vite / Astro plugins
+## Migrating from the 0.x plugins
 
-Earlier versions of Token CSS rewrote shorthand tokens (`background: red.5`) at build time via PostCSS, Vite, and Astro plugins. Those packages (`@tokencss/postcss`, `@tokencss/vite`, `@tokencss/astro`) still exist for existing users but are **deprecated** — new projects should use the CLI and standard `var()` references.
+Earlier versions of Token CSS rewrote shorthand tokens (`background: red.5`) at build time via PostCSS, Vite, and Astro plugins. Those packages have been **removed**: the shorthand is gone in favor of standard `var()` references, and `@inject "tokencss:base"` is replaced by the generated `tokens.css` file. Published 0.x plugin versions remain on npm for existing projects.
 
 ## Editor integration
 

@@ -9,12 +9,13 @@ export default defineConfig({
         index: "src/index.ts",
         css: "src/css.ts",
         categorize: "src/categorize.ts",
+        config: "src/config.ts",
         tokens: "src/tokens.ts",
       },
       formats: ["es"],
     },
     rollupOptions: {
-      external: ["dlv"],
+      external: ["dlv", /^node:/],
     },
   },
 });

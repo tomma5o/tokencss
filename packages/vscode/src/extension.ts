@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
-import { loadConfig } from "@tokencss/postcss";
+import { dirname } from "node:path";
+import { loadConfig } from "@tokencss/core";
 import { Scanner } from "./scanner";
 import { addSemanticTokens } from "./features/semantic-tokens";
 import { addCompletionItems } from "./features/completion-items";
@@ -13,7 +14,7 @@ export async function activate(context: vscode.ExtensionContext) {
   async function init(doc?: vscode.TextDocument) {
     if (!didInit && doc) {
       didInit = true;
-      let config = await loadConfig({ cwd: doc.fileName });
+      let config = await loadConfig(dirname(doc.fileName));
       let scanner = new Scanner({ config });
       await addSemanticTokens(context, { scanner });
       await addCompletionItems(context, { config, scanner });

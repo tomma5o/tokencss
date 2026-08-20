@@ -8,6 +8,7 @@ import Box from "../component/Box.astro";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="stylesheet" href="/tokens.css" />
     <title>Astro</title>
   </head>
   <body>
@@ -32,15 +33,15 @@ import Box from "../component/Box.astro";
       ul {
         display: flex;
         list-style: none;
-        gap: sm;
+        gap: var(--space-sm);
       }
       body {
-        padding: lg;
+        padding: var(--space-lg);
       }
       h1 {
-        font-family: sans;
-        color: gray.8;
-        margin-bottom: md;
+        font-family: var(--font-sans);
+        color: var(--color-gray-8);
+        margin-bottom: var(--space-md);
       }
     </style>
   </body>
