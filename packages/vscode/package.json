@@ -21,7 +21,7 @@
     "jsonValidation": [
       {
         "fileMatch": "token.config.json",
-        "url": "https://tokencss.com/schema@0.0.1"
+        "url": "./schema.json"
       }
     ],
     "semanticTokenTypes": [

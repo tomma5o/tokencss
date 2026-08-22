@@ -6,9 +6,16 @@
   "exports": {
     ".": "./dist/index.js",
     "./package.json": "./package.json",
+    "./schema.json": "./schema.json",
     "./token.config.json": "./token.config.json",
     "./preset": "./preset/token.config.json"
   },
+  "files": [
+    "dist",
+    "preset",
+    "schema.json",
+    "token.config.json"
+  ],
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",

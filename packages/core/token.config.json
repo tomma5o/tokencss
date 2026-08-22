@@ -1,5 +1,5 @@
 {
-  "$schema": "https://tokencss.com/schema@0.0.1",
+  "$schema": "https://unpkg.com/@tokencss/core/schema.json",
   "media": {
     "$type": "media"
   },

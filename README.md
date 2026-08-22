@@ -18,7 +18,7 @@ Create a `token.config.json` in the root of your project, extending the built-in
 
 ```json
 {
-  "$schema": "https://tokencss.com/schema@0.0.1",
+  "$schema": "https://unpkg.com/@tokencss/core/schema.json",
   "extends": ["@tokencss/core/preset"]
 }
 ```
@@ -69,7 +69,7 @@ You may either extend our built-in [Preset](https://github.com/tokencss/tokencss
 
 ```json
 {
-  "$schema": "https://tokencss.com/schema@0.0.1",
+  "$schema": "https://unpkg.com/@tokencss/core/schema.json",
   "extends": ["@tokencss/core/preset"]
 }
 ```
@@ -78,7 +78,7 @@ Or create your own file from scratch — no `extends` needed, just declare group
 
 ```json
 {
-  "$schema": "https://tokencss.com/schema@0.0.1",
+  "$schema": "https://unpkg.com/@tokencss/core/schema.json",
   "color": {
     "$type": "color",
     "brand": { "$value": "#5f3dc4" },
@@ -100,7 +100,7 @@ Anything in your config is deep-merged over the preset — override a single tok
 
 ```json
 {
-  "$schema": "https://tokencss.com/schema@0.0.1",
+  "$schema": "https://unpkg.com/@tokencss/core/schema.json",
   "extends": ["@tokencss/core/preset"],
   "color": {
     "red": { "5": { "$value": "#ff0000" } },
