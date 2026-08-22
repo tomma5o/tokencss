@@ -1,3 +1,9 @@
 {
-  "editor.colorDecorators": false
+  "editor.colorDecorators": false,
+  "json.schemas": [
+    {
+      "fileMatch": ["token.config.json"],
+      "url": "./.vscode/schemas/dtcg-format.schema.json"
+    }
+  ]
 }

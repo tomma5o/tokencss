@@ -18,12 +18,6 @@
   ],
   "main": "./dist/extension.js",
   "contributes": {
-    "jsonValidation": [
-      {
-        "fileMatch": "token.config.json",
-        "url": "https://www.designtokens.org/schemas/2025.10/format.json"
-      }
-    ],
     "semanticTokenTypes": [
       {
         "id": "token",

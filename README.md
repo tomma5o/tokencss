@@ -18,7 +18,6 @@ Create a `token.config.json` in the root of your project, extending the built-in
 
 ```json
 {
-  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "extends": ["@tokencss/core/preset"]
 }
 ```
@@ -63,13 +62,14 @@ npx tokencss build --cwd ./my-project --out dist/vars.css
 
 Your `token.config.json` follows the DTCG format: tokens carry `$value`, `$type`, and optional `$description`/`$extensions`. Group-level `$type` is inherited by nested tokens.
 
+> **Editor validation**: this repo associates `token.config.json` with a self-contained DTCG schema via `.vscode/settings.json` (`json.schemas`). The officially hosted DTCG schema is not used because its sub-schema references currently return 404.
+
 > **Note**: Legacy configs using the old draft keys (`value`, `type`, `description`, `extensions`) are still accepted and normalized automatically — but prefer the `$`-prefixed keys.
 
 You may either extend our built-in [Preset](https://github.com/tokencss/tokencss/blob/main/packages/core/preset/token.config.json)...
 
 ```json
 {
-  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "extends": ["@tokencss/core/preset"]
 }
 ```
@@ -78,7 +78,6 @@ Or create your own file from scratch — no `extends` needed, just declare group
 
 ```json
 {
-  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "color": {
     "$type": "color",
     "brand": { "$value": "#5f3dc4" },
@@ -100,7 +99,6 @@ Anything in your config is deep-merged over the preset — override a single tok
 
 ```json
 {
-  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "extends": ["@tokencss/core/preset"],
   "color": {
     "red": { "5": { "$value": "#ff0000" } },
