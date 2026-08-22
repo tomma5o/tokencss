@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@tokencss/core/schema.json",
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "media": {
     "$type": "media"
   },

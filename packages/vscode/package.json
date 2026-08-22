@@ -21,7 +21,7 @@
     "jsonValidation": [
       {
         "fileMatch": "token.config.json",
-        "url": "./schema.json"
+        "url": "https://www.designtokens.org/schemas/2025.10/format.json"
       }
     ],
     "semanticTokenTypes": [
