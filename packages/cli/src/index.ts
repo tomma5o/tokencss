@@ -25,9 +25,9 @@ export const tokens = (obj: Record<string, any>) => {
 };
 
 export interface BuildOptions {
-  /** Directory to resolve token.config.json from. Defaults to process.cwd(). */
+  /** Directory to resolve the config from. Defaults to process.cwd(). */
   cwd?: string;
-  /** Output file path (relative to cwd unless absolute). Defaults to "tokens.css". */
+  /** Output file path (relative to cwd unless absolute). Overrides the config's `out` key. Defaults to "tokens.css". */
   out?: string;
   /** Config object, skipping file lookup. */
   config?: Record<string, any>;
@@ -35,14 +35,16 @@ export interface BuildOptions {
 
 export async function build({
   cwd = process.cwd(),
-  out = "tokens.css",
+  out,
   config,
 }: BuildOptions = {}): Promise<string> {
   const resolved = config
     ? normalizeTokens(await resolveExtends(config, cwd))
     : await loadConfig(cwd);
-  const css = serializeTokensToCSS(resolveTokens(resolved)) + "\n";
-  const outPath = resolve(cwd, out);
+  // `out` is a build hint, not a token group — strip before resolving
+  const { out: configOut, ...tokenConfig } = resolved;
+  const css = serializeTokensToCSS(resolveTokens(tokenConfig)) + "\n";
+  const outPath = resolve(cwd, out ?? configOut ?? "tokens.css");
   await mkdir(dirname(outPath), { recursive: true });
   await writeFile(outPath, css, "utf-8");
   return outPath;

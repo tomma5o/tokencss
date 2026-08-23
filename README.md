@@ -108,6 +108,19 @@ breezecss({
 
 If both file and key exist, `token.config.json` wins.
 
+## Output path
+
+The CLI writes `tokens.css` by default. Set a different path with the `out` key in your config:
+
+```json
+{
+  "extends": ["breezecss/preset"],
+  "out": "public/tokens.css"
+}
+```
+
+The `--out` CLI flag (and the `out` option of `build()`) takes precedence over the config key.
+
 ## Configuration
 
 Your `token.config.json` follows the DTCG format: tokens carry `$value`, `$type`, and optional `$description`/`$extensions`. Group-level `$type` is inherited by nested tokens.

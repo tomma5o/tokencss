@@ -68,6 +68,30 @@ test("legacy value/type keys in user config still work", async () => {
   expect(css).toContain("--color-brand: #123456;");
 });
 
+test("out key in config sets the output path", async () => {
+  await writeFile(
+    join(dir, "token.config.json"),
+    JSON.stringify({
+      out: "dist/vars.css",
+      color: { $type: "color", a: { $value: "#000" } },
+    }),
+  );
+  const outPath = await build({ cwd: dir });
+  expect(outPath).toBe(join(dir, "dist/vars.css"));
+});
+
+test("--out option overrides the config out key", async () => {
+  await writeFile(
+    join(dir, "token.config.json"),
+    JSON.stringify({
+      out: "dist/from-config.css",
+      color: { $type: "color", a: { $value: "#000" } },
+    }),
+  );
+  const outPath = await build({ cwd: dir, out: "from-flag.css" });
+  expect(outPath).toBe(join(dir, "from-flag.css"));
+});
+
 test("respects --out option", async () => {
   await writeFile(
     join(dir, "token.config.json"),
