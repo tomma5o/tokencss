@@ -12,16 +12,18 @@
     "./preset": "./preset/token.config.json",
     "./scales": "./token.config.json",
     "./package.json": "./package.json",
-    "./vite": "./dist/vite.js"
+    "./vite": "./dist/vite.js",
+    "./preset.css": "./preset.css"
   },
   "files": [
     "dist",
     "preset",
-    "token.config.json"
+    "token.config.json",
+    "preset.css"
   ],
   "scripts": {
     "dev": "vite build --watch",
-    "build": "vite build"
+    "build": "vite build && node scripts/gen-preset.mjs"
   },
   "keywords": [
     "design-tokens",

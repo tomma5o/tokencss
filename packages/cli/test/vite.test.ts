@@ -38,6 +38,15 @@ test("virtual module id resolves", () => {
   expect((plugin as any).resolveId("other")).toBeUndefined();
 });
 
+test('bare "breezecss" resolves from CSS importers only', () => {
+  const plugin = breezecss({ cwd: dir });
+  const resolve = (id: string, importer?: string) => (plugin as any).resolveId(id, importer);
+  expect(resolve("breezecss", "/app/src/style.css")).toBe("\0" + BREEZECSS_VIRTUAL_ID);
+  expect(resolve("breezecss", "/app/src/App.vue")).toBe("\0" + BREEZECSS_VIRTUAL_ID);
+  expect(resolve("breezecss", "/app/src/main.js")).toBeUndefined();
+  expect(resolve("breezecss")).toBeUndefined();
+});
+
 test("inline config option skips file lookup", async () => {
   const plugin = breezecss({
     cwd: dir, // no token.config.json here on purpose

@@ -60,7 +60,7 @@ npx breezecss build --cwd ./my-project --out dist/vars.css
 
 ## Vite plugin
 
-Using Vite (or any Vite-based framework)? Skip the manual build step — the same package ships a plugin that serves the tokens as a virtual module and regenerates them when `token.config.json` changes:
+Using Vite (or any Vite-based framework)? Skip the manual build step — the same package ships a plugin that serves the tokens as a virtual module and regenerates them when the config changes:
 
 ```js
 // vite.config.js
@@ -71,12 +71,24 @@ export default {
 };
 ```
 
-```js
-// your app entry (e.g. main.js)
-import "virtual:breezecss";
+Then pull the tokens in from CSS (customized by your config):
+
+```css
+/* src/style.css */
+@import "breezecss";
 ```
 
-That's it — tokens hot-reload on config changes, no `tokens.css` file to manage.
+or from JS if you prefer: `import "virtual:breezecss";` in your app entry. Either way, tokens hot-reload on config changes and no `tokens.css` file lands in your repo.
+
+## Zero-config preset
+
+Just want the default theme? The package ships a prebuilt `preset.css` — no build step, no plugin, no config file:
+
+```css
+@import "breezecss/preset.css";
+```
+
+(Works with any bundler that resolves `@import` from node_modules, or via a plain `<link>` if your setup copies static assets.)
 
 ## Where the config lives
 

@@ -17,9 +17,10 @@ export interface BreezecssViteOptions {
 /**
  * Vite plugin that compiles token.config.json into CSS custom properties.
  *
- * Usage: add `breezecss()` to your vite config plugins, then
- * `import "virtual:breezecss"` once in your app entry. The virtual module
- * regenerates automatically whenever token.config.json changes.
+ * Usage: add `breezecss()` to your vite config plugins, then either
+ * `import "virtual:breezecss"` in your app entry or `@import "breezecss"`
+ * in your CSS. The tokens regenerate automatically whenever the config
+ * changes (token.config.json or package.json#breezecss).
  */
 export default function breezecss(options: BreezecssViteOptions = {}): Plugin {
   let root = process.cwd();
@@ -40,8 +41,17 @@ export default function breezecss(options: BreezecssViteOptions = {}): Plugin {
     async buildStart() {
       await regenerate();
     },
-    resolveId(id) {
+    resolveId(id, importer) {
+      // bare "breezecss" only when imported from a CSS file (@import "breezecss"),
+      // so the runtime JS package name keeps resolving to node_modules
       if (id === VIRTUAL_ID) return RESOLVED_ID;
+      if (
+        id === "breezecss" &&
+        importer &&
+        /\.(css|pcss|postcss|scss|sass|less|styl|vue|astro|svelte)(\?|$)/.test(importer)
+      ) {
+        return RESOLVED_ID;
+      }
     },
     load(id) {
       if (id === RESOLVED_ID) return css;
