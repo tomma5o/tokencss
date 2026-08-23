@@ -3,22 +3,29 @@
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
+  "description": "Opinionated design token theme and CLI compiler: token.config.json in, tokens.css out.",
   "bin": {
     "breezecss": "./dist/cli.js"
   },
   "exports": {
     ".": "./dist/index.js",
-    "./preset": "./node_modules/@breezecss/core/preset/token.config.json",
+    "./preset": "./preset/token.config.json",
+    "./scales": "./token.config.json",
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "preset",
+    "token.config.json"
   ],
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build"
   },
-  "dependencies": {
-    "@breezecss/core": "workspace:*"
-  }
+  "keywords": [
+    "design-tokens",
+    "dtcg",
+    "css",
+    "custom-properties"
+  ]
 }

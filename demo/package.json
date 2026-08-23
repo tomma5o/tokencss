@@ -13,7 +13,6 @@
     "prebuild": "breezecss build --out public/tokens.css"
   },
   "dependencies": {
-    "@breezecss/core": "workspace:*",
     "astro": "^1.2.4",
     "breezecss": "workspace:*"
   }

@@ -23,7 +23,7 @@ test("deepMerge recursively merges objects, replaces arrays/primitives", () => {
 test("build emits tokens.css from preset via extends", async () => {
   await writeFile(
     join(dir, "token.config.json"),
-    JSON.stringify({ extends: ["@breezecss/core/preset"] }),
+    JSON.stringify({ extends: ["breezecss/preset"] }),
   );
   const outPath = await build({ cwd: dir });
   expect(outPath).toBe(join(dir, "tokens.css"));
@@ -41,7 +41,7 @@ test("user config overrides preset tokens", async () => {
   await writeFile(
     join(dir, "token.config.json"),
     JSON.stringify({
-      extends: ["@breezecss/core/preset"],
+      extends: ["breezecss/preset"],
       color: { red: { 5: { $value: "#ff0000" } } },
       brand: { $type: "color", primary: { $value: "{color.red.5}" } },
     }),

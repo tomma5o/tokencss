@@ -18,7 +18,7 @@ Create a `token.config.json` in the root of your project, extending the built-in
 
 ```json
 {
-  "extends": ["@breezecss/core/preset"]
+  "extends": ["breezecss/preset"]
 }
 ```
 
@@ -70,7 +70,7 @@ You may either extend our built-in [Preset](packages/core/preset/token.config.js
 
 ```json
 {
-  "extends": ["@breezecss/core/preset"]
+  "extends": ["breezecss/preset"]
 }
 ```
 
@@ -99,7 +99,7 @@ Anything in your config is deep-merged over the preset — override a single tok
 
 ```json
 {
-  "extends": ["@breezecss/core/preset"],
+  "extends": ["breezecss/preset"],
   "color": {
     "red": { "5": { "$value": "#ff0000" } },
     "brand": {
@@ -139,7 +139,7 @@ import { build, loadConfig } from "breezecss";
 await build({ cwd: process.cwd(), out: "public/tokens.css" });
 
 // or from an in-memory config
-await build({ out: "tokens.css", config: { extends: ["@breezecss/core/preset"] } });
+await build({ out: "tokens.css", config: { extends: ["breezecss/preset"] } });
 
 // just load and merge the config (extends resolved, DTCG-normalized)
 const config = await loadConfig(process.cwd());

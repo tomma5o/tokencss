@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import { dirname } from "node:path";
-import { loadConfig } from "@breezecss/core";
+import { loadConfig } from "breezecss";
 import { Scanner } from "./scanner";
 import { addSemanticTokens } from "./features/semantic-tokens";
 import { addCompletionItems } from "./features/completion-items";

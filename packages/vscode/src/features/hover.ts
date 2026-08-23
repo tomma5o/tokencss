@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import type { Scanner, Token } from "../scanner";
 import { isMarkupDoc, isSupportedDoc } from "../utils";
-import { resolveTokensByScale, serializeToken } from "@breezecss/core";
+import { resolveTokensByScale, serializeToken } from "breezecss";
 
 export async function addHovers(
   context: vscode.ExtensionContext,

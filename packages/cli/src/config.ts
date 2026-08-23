@@ -1,12 +1,15 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { normalizeTokens } from "./tokens.js";
 
-const require = createRequire(import.meta.url);
-const PRESET_ID = "@breezecss/core/preset";
-const CORE_ID = "@breezecss/core";
+// Resolved relative to this module so the preset ships inside the package:
+// src/config.ts -> ../preset/... in the workspace, dist/config.js -> ../preset/... when published.
+const PRESET_PATH = fileURLToPath(new URL("../preset/token.config.json", import.meta.url));
+const SCALES_PATH = fileURLToPath(new URL("../token.config.json", import.meta.url));
+const PRESET_IDS = new Set(["breezecss/preset"]);
+const SCALE_IDS = new Set(["breezecss/scales", "breezecss"]);
 
 function isPlainObject(value: unknown): value is Record<string, any> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -40,10 +43,10 @@ export async function resolveExtends(
   const list = Array.isArray(extendList) ? extendList : [extendList];
   for (const id of list.filter(Boolean)) {
     let base: Record<string, any>;
-    if (id === PRESET_ID || id === "breezecss/preset") {
-      base = await loadJson(require.resolve(PRESET_ID));
-    } else if (id === CORE_ID || id === "breezecss") {
-      base = await loadJson(require.resolve("@breezecss/core/token.config.json"));
+    if (PRESET_IDS.has(id)) {
+      base = await loadJson(PRESET_PATH);
+    } else if (SCALE_IDS.has(id)) {
+      base = await loadJson(SCALES_PATH);
     } else {
       const path = resolve(fromDir, id);
       base = await resolveExtends(await loadJson(path), dirname(path));
