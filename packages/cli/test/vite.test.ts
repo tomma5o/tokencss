@@ -37,3 +37,18 @@ test("virtual module id resolves", () => {
   expect((plugin as any).resolveId(BREEZECSS_VIRTUAL_ID)).toBe("\0" + BREEZECSS_VIRTUAL_ID);
   expect((plugin as any).resolveId("other")).toBeUndefined();
 });
+
+test("inline config option skips file lookup", async () => {
+  const plugin = breezecss({
+    cwd: dir, // no token.config.json here on purpose
+    config: {
+      extends: ["breezecss/preset"],
+      color: { brand: { $value: "#5f3dc4" } },
+    },
+  });
+  (plugin as any).configResolved?.({ root: dir });
+  await (plugin as any).buildStart?.();
+  const css = (plugin as any).load((plugin as any).resolveId(BREEZECSS_VIRTUAL_ID)) as string;
+  expect(css).toContain("--color-brand: #5f3dc4;");
+  expect(css).toContain("--color-red-5: #ff6b6b;");
+});

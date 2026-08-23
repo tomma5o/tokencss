@@ -57,14 +57,22 @@ export async function resolveExtends(
 }
 
 /**
- * Loads `token.config.json` from `cwd`, resolves its `extends` chain, and
- * returns the merged config normalized to the DTCG format.
+ * Loads the breezecss config from `cwd`: `token.config.json` if present,
+ * otherwise the `"breezecss"` key in `package.json`. Resolves the `extends`
+ * chain and returns the merged config normalized to the DTCG format.
  */
 export async function loadConfig(cwd: string = process.cwd()): Promise<Record<string, any>> {
-  const path = resolve(cwd, "token.config.json");
-  if (!existsSync(path)) {
-    throw new Error(`No token.config.json found in ${cwd}`);
+  const configPath = resolve(cwd, "token.config.json");
+  if (existsSync(configPath)) {
+    const raw = await loadJson(configPath);
+    return normalizeTokens(await resolveExtends(raw, cwd));
   }
-  const raw = await loadJson(path);
-  return normalizeTokens(await resolveExtends(raw, cwd));
+  const pkgPath = resolve(cwd, "package.json");
+  if (existsSync(pkgPath)) {
+    const pkg = await loadJson(pkgPath);
+    if (pkg.breezecss && typeof pkg.breezecss === "object") {
+      return normalizeTokens(await resolveExtends(pkg.breezecss, cwd));
+    }
+  }
+  throw new Error(`No token.config.json or package.json#breezecss found in ${cwd}`);
 }

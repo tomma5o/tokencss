@@ -1,15 +1,17 @@
 import { resolve } from "node:path";
 import type { Plugin } from "vite";
-import { loadConfig } from "./config.js";
-import { resolveTokens } from "./tokens.js";
+import { loadConfig, resolveExtends } from "./config.js";
+import { resolveTokens, normalizeTokens } from "./tokens.js";
 import { serializeTokensToCSS } from "./css.js";
 
 const VIRTUAL_ID = "virtual:breezecss";
 const RESOLVED_ID = "\0" + VIRTUAL_ID;
 
 export interface BreezecssViteOptions {
-  /** Directory containing token.config.json. Defaults to the Vite project root. */
+  /** Directory containing token.config.json or package.json. Defaults to the Vite project root. */
   cwd?: string;
+  /** Config object, skipping file lookup. Its `extends` chain is still resolved. */
+  config?: Record<string, any>;
 }
 
 /**
@@ -24,7 +26,9 @@ export default function breezecss(options: BreezecssViteOptions = {}): Plugin {
   let css = "";
 
   async function regenerate() {
-    const config = await loadConfig(options.cwd ?? root);
+    const config = options.config
+      ? normalizeTokens(await resolveExtends(options.config, options.cwd ?? root))
+      : await loadConfig(options.cwd ?? root);
     css = serializeTokensToCSS(resolveTokens(config)) + "\n";
   }
 
@@ -43,10 +47,12 @@ export default function breezecss(options: BreezecssViteOptions = {}): Plugin {
       if (id === RESOLVED_ID) return css;
     },
     configureServer(server) {
-      const configPath = resolve(options.cwd ?? root, "token.config.json");
-      server.watcher.add(configPath);
+      if (options.config) return; // inline config: nothing to watch
+      const dir = options.cwd ?? root;
+      const watched = [resolve(dir, "token.config.json"), resolve(dir, "package.json")];
+      server.watcher.add(watched);
       server.watcher.on("change", async (file) => {
-        if (file !== configPath) return;
+        if (!watched.includes(file)) return;
         await regenerate();
         const mod = server.moduleGraph.getModuleById(RESOLVED_ID);
         if (mod) {

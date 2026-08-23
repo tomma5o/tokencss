@@ -81,6 +81,36 @@ test("loadConfig throws when token.config.json is missing", async () => {
   await expect(loadConfig(dir)).rejects.toThrow(/token\.config\.json/);
 });
 
+test("loadConfig falls back to package.json#breezecss", async () => {
+  await writeFile(
+    join(dir, "package.json"),
+    JSON.stringify({
+      name: "fixture",
+      breezecss: {
+        extends: ["breezecss/preset"],
+        color: { brand: { $value: "#5f3dc4" } },
+      },
+    }),
+  );
+  const config = await loadConfig(dir);
+  expect(config.color.brand.$value).toBe("#5f3dc4");
+  // preset merged underneath
+  expect(config.color.red["5"].$value).toBe("#ff6b6b");
+});
+
+test("token.config.json wins over package.json#breezecss", async () => {
+  await writeFile(
+    join(dir, "package.json"),
+    JSON.stringify({ name: "fixture", breezecss: { color: { from: { $value: "pkg" } } } }),
+  );
+  await writeFile(
+    join(dir, "token.config.json"),
+    JSON.stringify({ color: { from: { $value: "file" } } }),
+  );
+  const config = await loadConfig(dir);
+  expect(config.color.from.$value).toBe("file");
+});
+
 test("extends a local relative config file", async () => {
   await writeFile(
     join(dir, "base.json"),

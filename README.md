@@ -78,6 +78,36 @@ import "virtual:breezecss";
 
 That's it — tokens hot-reload on config changes, no `tokens.css` file to manage.
 
+## Where the config lives
+
+Three options, in priority order:
+
+**1. Inline in the plugin** (Vite only):
+
+```js
+breezecss({
+  config: {
+    extends: ["breezecss/preset"],
+    color: { brand: { $value: "#5f3dc4" } },
+  },
+});
+```
+
+**2. `token.config.json`** in the project root (works with both CLI and plugin).
+
+**3. A `"breezecss"` key in `package.json`** — same content as `token.config.json`:
+
+```json
+{
+  "breezecss": {
+    "extends": ["breezecss/preset"],
+    "color": { "brand": { "$value": "#5f3dc4" } }
+  }
+}
+```
+
+If both file and key exist, `token.config.json` wins.
+
 ## Configuration
 
 Your `token.config.json` follows the DTCG format: tokens carry `$value`, `$type`, and optional `$description`/`$extensions`. Group-level `$type` is inherited by nested tokens.
