@@ -73,7 +73,7 @@
         "$extensions": { "type": "object" },
         "$ref": { "type": "string", "description": "DTCG group extension reference." },
         "extends": {
-          "description": "Token CSS extension: configs to deep-merge underneath this one.",
+          "description": "Breeze CSS extension: configs to deep-merge underneath this one.",
           "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }]
         }
       },

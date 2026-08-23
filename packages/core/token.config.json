@@ -7,19 +7,19 @@
   },
   "space": {
     "$type": "dimension",
-    "$extensions": { "com.tokencss.scale": "space" }
+    "$extensions": { "com.breezecss.scale": "space" }
   },
   "size": {
     "$type": "dimension",
-    "$extensions": { "com.tokencss.scale": "size" }
+    "$extensions": { "com.breezecss.scale": "size" }
   },
   "width": {
     "$type": "dimension",
-    "$extensions": { "com.tokencss.scale": "width" }
+    "$extensions": { "com.breezecss.scale": "width" }
   },
   "height": {
     "$type": "dimension",
-    "$extensions": { "com.tokencss.scale": "height" }
+    "$extensions": { "com.breezecss.scale": "height" }
   },
   "radius": {
     "$type": "dimension"
@@ -33,25 +33,25 @@
   "font-size": {
     "$type": "dimension",
     "$extensions": {
-      "com.tokencss.scale": "font-size"
+      "com.breezecss.scale": "font-size"
     }
   },
   "font-weight": {
     "$type": "number",
     "$extensions": {
-      "com.tokencss.scale": "font-weight"
+      "com.breezecss.scale": "font-weight"
     }
   },
   "line-height": {
     "$type": "number",
     "$extensions": {
-      "com.tokencss.scale": "line-height"
+      "com.breezecss.scale": "line-height"
     }
   },
   "letter-spacing": {
     "$type": "dimension",
     "$extensions": {
-      "com.tokencss.scale": "letter-spacing"
+      "com.breezecss.scale": "letter-spacing"
     }
   },
   "easing": {

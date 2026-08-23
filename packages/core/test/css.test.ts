@@ -367,6 +367,6 @@ test("css", () => {
   --easing-back-in: cubic-bezier(0.36, 0, 0.66, -0.56);
   --easing-back-out: cubic-bezier(0.34, 1.56, 0.64, 1);
   --easing-back-in-out: cubic-bezier(0.68, -0.6, 0.32, 1.6);
-  --tokencss: 1;
+  --breezecss: 1;
 }`);
 });

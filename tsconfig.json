@@ -2,7 +2,7 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "paths": {
-      "@tokencss/core": ["./packages/core/src/index.ts"],
+      "@breezecss/core": ["./packages/core/src/index.ts"],
     },
   },
   "include": ["packages/*/src", "packages/*/test"],

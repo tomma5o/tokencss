@@ -9,12 +9,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "predev": "tokencss build --out public/tokens.css",
-    "prebuild": "tokencss build --out public/tokens.css"
+    "predev": "breezecss build --out public/tokens.css",
+    "prebuild": "breezecss build --out public/tokens.css"
   },
   "dependencies": {
-    "@tokencss/core": "workspace:*",
+    "@breezecss/core": "workspace:*",
     "astro": "^1.2.4",
-    "tokencss": "workspace:*"
+    "breezecss": "workspace:*"
   }
 }

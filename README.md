@@ -1,15 +1,15 @@
-# Token CSS
+# Breeze CSS
 
-Token CSS is an opinionated design token theme and compiler. It turns a `token.config.json` file — following the W3C [Design Tokens (DTCG) format](https://tr.designtokens.org/format/) — into a single `tokens.css` file of CSS custom properties you can use anywhere.
+Breeze CSS is an opinionated design token theme and compiler. It turns a `token.config.json` file — following the W3C [Design Tokens (DTCG) format](https://tr.designtokens.org/format/) — into a single `tokens.css` file of CSS custom properties you can use anywhere.
 
 **No bundler plugins required. One config in, one CSS file out.**
 
-Conceptually, it sits between [Open Props](https://open-props.style) (an opinionated theme, but hand-written CSS) and [Style Dictionary](https://styledictionary.com)/[Terrazzo](https://terrazzo.app) (token compilers with no theme of their own): Token CSS ships both — a complete, curated preset theme _and_ the CLI that compiles it.
+Conceptually, it sits between [Open Props](https://open-props.style) (an opinionated theme, but hand-written CSS) and [Style Dictionary](https://styledictionary.com)/[Terrazzo](https://terrazzo.app) (token compilers with no theme of their own): Breeze CSS ships both — a complete, curated preset theme _and_ the CLI that compiles it.
 
 ## Installation
 
 ```shell
-npm install tokencss
+npm install breezecss
 ```
 
 ## Usage
@@ -18,14 +18,14 @@ Create a `token.config.json` in the root of your project, extending the built-in
 
 ```json
 {
-  "extends": ["@tokencss/core/preset"]
+  "extends": ["@breezecss/core/preset"]
 }
 ```
 
 Then build your variables:
 
 ```shell
-npx tokencss build
+npx breezecss build
 ```
 
 This writes `tokens.css` — a `:root` block with every token as a custom property:
@@ -55,7 +55,7 @@ Import it once in your stylesheet and use the variables directly:
 CLI options:
 
 ```shell
-npx tokencss build --cwd ./my-project --out dist/vars.css
+npx breezecss build --cwd ./my-project --out dist/vars.css
 ```
 
 ## Configuration
@@ -66,11 +66,11 @@ Your `token.config.json` follows the DTCG format: tokens carry `$value`, `$type`
 
 > **Note**: Legacy configs using the old draft keys (`value`, `type`, `description`, `extensions`) are still accepted and normalized automatically — but prefer the `$`-prefixed keys.
 
-You may either extend our built-in [Preset](https://github.com/tokencss/tokencss/blob/main/packages/core/preset/token.config.json)...
+You may either extend our built-in [Preset](packages/core/preset/token.config.json)...
 
 ```json
 {
-  "extends": ["@tokencss/core/preset"]
+  "extends": ["@breezecss/core/preset"]
 }
 ```
 
@@ -91,7 +91,7 @@ Or create your own file from scratch — no `extends` needed, just declare group
 }
 ```
 
-For the full list of preset scales and values, see the [preset source](https://github.com/tokencss/tokencss/blob/main/packages/core/preset/token.config.json).
+For the full list of preset scales and values, see the [preset source](packages/core/preset/token.config.json).
 
 ## Overriding and extending
 
@@ -99,7 +99,7 @@ Anything in your config is deep-merged over the preset — override a single tok
 
 ```json
 {
-  "extends": ["@tokencss/core/preset"],
+  "extends": ["@breezecss/core/preset"],
   "color": {
     "red": { "5": { "$value": "#ff0000" } },
     "brand": {
@@ -116,7 +116,7 @@ You can also extend a local file: `"extends": ["./base.tokens.json"]`.
 
 ## The preset
 
-The preset is the heart of Token CSS: a curated scale system covering colors (11 hues × 10 steps), space and size (`2xs`–`10xl` t-shirt sizing), radius, shadows, fonts, font sizes/weights, line heights, letter spacing, easing curves, and breakpoints. Every token compiles to a predictably named variable: `--{scale}-{name}`, e.g. `--color-blue-6`, `--font-size-2xl`, `--easing-cubic-in-out`.
+The preset is the heart of Breeze CSS: a curated scale system covering colors (11 hues × 10 steps), space and size (`2xs`–`10xl` t-shirt sizing), radius, shadows, fonts, font sizes/weights, line heights, letter spacing, easing curves, and breakpoints. Every token compiles to a predictably named variable: `--{scale}-{name}`, e.g. `--color-blue-6`, `--font-size-2xl`, `--easing-cubic-in-out`.
 
 Color tokens also emit a `-rgb` companion (`--color-blue-6-rgb: 34, 139, 230`) for use inside `rgb()`/`rgba()` with alpha:
 
@@ -126,20 +126,20 @@ Color tokens also emit a `-rgb` companion (`--color-blue-6-rgb: 34, 139, 230`) f
 }
 ```
 
-Breakpoint tokens are emitted as `--media-{name}` variables plus a combined `--tokencss-media` list, ready for use with `@media` via custom tooling or a PostCSS custom-media step.
+Breakpoint tokens are emitted as `--media-{name}` variables plus a combined `--breezecss-media` list, ready for use with `@media` via custom tooling or a PostCSS custom-media step.
 
 ## Programmatic API
 
 The CLI is also a library — handy for wiring into your own build scripts:
 
 ```js
-import { build, loadConfig } from "tokencss";
+import { build, loadConfig } from "breezecss";
 
 // build from token.config.json on disk
 await build({ cwd: process.cwd(), out: "public/tokens.css" });
 
 // or from an in-memory config
-await build({ out: "tokens.css", config: { extends: ["@tokencss/core/preset"] } });
+await build({ out: "tokens.css", config: { extends: ["@breezecss/core/preset"] } });
 
 // just load and merge the config (extends resolved, DTCG-normalized)
 const config = await loadConfig(process.cwd());
@@ -147,8 +147,8 @@ const config = await loadConfig(process.cwd());
 
 ## Migrating from the 0.x plugins
 
-Earlier versions of Token CSS rewrote shorthand tokens (`background: red.5`) at build time via PostCSS, Vite, and Astro plugins. Those packages have been **removed**: the shorthand is gone in favor of standard `var()` references, and `@inject "tokencss:base"` is replaced by the generated `tokens.css` file. Published 0.x plugin versions remain on npm for existing projects.
+Earlier versions of Breeze CSS rewrote shorthand tokens (`background: red.5`) at build time via PostCSS, Vite, and Astro plugins. Those packages have been **removed**: the shorthand is gone in favor of standard `var()` references, and `@inject "breezecss:base"` is replaced by the generated `tokens.css` file. Published 0.x plugin versions remain on npm for existing projects.
 
 ## Editor integration
 
-Be sure to install our [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=tokencss.tokencss-vscode) extension for the best experience.
+Be sure to install our [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=breezecss.breezecss-vscode) extension for the best experience.

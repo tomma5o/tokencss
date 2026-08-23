@@ -22,10 +22,10 @@ async function main() {
     case "help":
     case "--help":
     case "-h": {
-      console.log(`tokencss — design tokens to CSS custom properties
+      console.log(`breezecss — design tokens to CSS custom properties
 
 Usage:
-  tokencss build [--cwd <dir>] [--out <file>]
+  breezecss build [--cwd <dir>] [--out <file>]
 
 Options:
   --cwd   Directory containing token.config.json (default: current directory)
@@ -34,7 +34,7 @@ Options:
       break;
     }
     default: {
-      console.error(`Unknown command: ${command}\nRun "tokencss --help" for usage.`);
+      console.error(`Unknown command: ${command}\nRun "breezecss --help" for usage.`);
       process.exit(1);
     }
   }

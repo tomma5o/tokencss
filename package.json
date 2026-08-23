@@ -1,5 +1,5 @@
 {
-  "name": "@tokencss/root",
+  "name": "@breezecss/root",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -10,7 +10,7 @@
     "fmt": "oxfmt .",
     "fmt:check": "oxfmt --check .",
     "typecheck": "tsc --noEmit",
-    "dev": "pnpm --filter tokencss-vscode run dev",
+    "dev": "pnpm --filter breezecss-vscode run dev",
     "build": "pnpm -r run build"
   },
   "devDependencies": {

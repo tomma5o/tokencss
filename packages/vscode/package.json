@@ -1,11 +1,11 @@
 {
-  "name": "tokencss-vscode",
-  "displayName": "Token CSS",
+  "name": "breezecss-vscode",
+  "displayName": "Breeze CSS",
   "icon": "assets/icon.png",
-  "description": "Fully integrated editor support for Token CSS",
+  "description": "Fully integrated editor support for Breeze CSS",
   "version": "0.1.3",
   "author": "Nate Moore",
-  "publisher": "tokencss",
+  "publisher": "breezecss",
   "license": "MIT",
   "engines": {
     "vscode": "^1.67.0"
@@ -32,7 +32,7 @@
     "build:ci:node": "pnpm run build"
   },
   "devDependencies": {
-    "@tokencss/core": "workspace:*",
+    "@breezecss/core": "workspace:*",
     "@types/node": "^16.11.7",
     "@types/vscode": "^1.42.0",
     "postcss": "^8.4.6",
@@ -44,6 +44,6 @@
   "repository": {
     "type": "git",
     "directory": "packages/vscode",
-    "url": "https://github.com/tokencss/tokencss.git"
+    "url": "https://github.com/tomma5o/breezecss.git"
   }
 }

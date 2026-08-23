@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import type { Scanner } from "../scanner";
 import { isSupportedDoc } from "../utils";
-import { resolveTokensByScale } from "@tokencss/core";
+import { resolveTokensByScale } from "@breezecss/core";
 
 const ranges = new Map<string, vscode.Range[]>();
 export async function addDecorators(

@@ -28,9 +28,9 @@ export function serializeTokensToCSS(tokens: Tokens) {
       sheet += `\n  ${key}-rgb: ${hexToRGBList(value)};`;
     }
   }
-  sheet += `\n  --tokencss: 1;`;
+  sheet += `\n  --breezecss: 1;`;
   if (media.length > 0) {
-    sheet += `\n  --tokencss-media: ${media.map((name) => `var(${name})`).join(", ")};`;
+    sheet += `\n  --breezecss-media: ${media.map((name) => `var(${name})`).join(", ")};`;
   }
   sheet += "\n}";
   return sheet;

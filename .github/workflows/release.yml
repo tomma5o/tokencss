@@ -8,7 +8,7 @@ on:
 jobs:
   release:
     name: Changelog
-    if: ${{ github.repository_owner == 'tokencss' }}
+    if: ${{ github.repository_owner == 'tomma5o' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out branch

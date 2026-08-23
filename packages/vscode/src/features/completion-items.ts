@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import type { Scanner } from "../scanner";
 import { isMarkupDoc, isSupportedDoc } from "../utils";
-import { resolveTokensByScale, getTokensForProperty } from "@tokencss/core";
+import { resolveTokensByScale, getTokensForProperty } from "@breezecss/core";
 
 const TRIGGER_CHARS = [".", ":", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 export async function addCompletionItems(

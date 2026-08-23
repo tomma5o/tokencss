@@ -5,8 +5,8 @@ import { dirname, resolve } from "node:path";
 import { normalizeTokens } from "./tokens.js";
 
 const require = createRequire(import.meta.url);
-const PRESET_ID = "@tokencss/core/preset";
-const CORE_ID = "@tokencss/core";
+const PRESET_ID = "@breezecss/core/preset";
+const CORE_ID = "@breezecss/core";
 
 function isPlainObject(value: unknown): value is Record<string, any> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -40,10 +40,10 @@ export async function resolveExtends(
   const list = Array.isArray(extendList) ? extendList : [extendList];
   for (const id of list.filter(Boolean)) {
     let base: Record<string, any>;
-    if (id === PRESET_ID || id === "tokencss/preset") {
+    if (id === PRESET_ID || id === "breezecss/preset") {
       base = await loadJson(require.resolve(PRESET_ID));
-    } else if (id === CORE_ID || id === "tokencss") {
-      base = await loadJson(require.resolve("@tokencss/core/token.config.json"));
+    } else if (id === CORE_ID || id === "breezecss") {
+      base = await loadJson(require.resolve("@breezecss/core/token.config.json"));
     } else {
       const path = resolve(fromDir, id);
       base = await resolveExtends(await loadJson(path), dirname(path));

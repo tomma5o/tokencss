@@ -7,7 +7,7 @@ import { build, deepMerge, loadConfig } from "../src/index.js";
 let dir: string;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "tokencss-"));
+  dir = await mkdtemp(join(tmpdir(), "breezecss-"));
 });
 
 afterEach(async () => {
@@ -23,7 +23,7 @@ test("deepMerge recursively merges objects, replaces arrays/primitives", () => {
 test("build emits tokens.css from preset via extends", async () => {
   await writeFile(
     join(dir, "token.config.json"),
-    JSON.stringify({ extends: ["@tokencss/core/preset"] }),
+    JSON.stringify({ extends: ["@breezecss/core/preset"] }),
   );
   const outPath = await build({ cwd: dir });
   expect(outPath).toBe(join(dir, "tokens.css"));
@@ -34,14 +34,14 @@ test("build emits tokens.css from preset via extends", async () => {
   expect(css).toContain("--space-md: 1.25rem;");
   expect(css).toContain("--radius-md: 0.375rem;");
   expect(css).toContain("--media-sm: (min-width: 640px);");
-  expect(css).toContain("--tokencss: 1;");
+  expect(css).toContain("--breezecss: 1;");
 });
 
 test("user config overrides preset tokens", async () => {
   await writeFile(
     join(dir, "token.config.json"),
     JSON.stringify({
-      extends: ["@tokencss/core/preset"],
+      extends: ["@breezecss/core/preset"],
       color: { red: { 5: { $value: "#ff0000" } } },
       brand: { $type: "color", primary: { $value: "{color.red.5}" } },
     }),

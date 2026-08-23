@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import { dirname } from "node:path";
-import { loadConfig } from "@tokencss/core";
+import { loadConfig } from "@breezecss/core";
 import { Scanner } from "./scanner";
 import { addSemanticTokens } from "./features/semantic-tokens";
 import { addCompletionItems } from "./features/completion-items";
@@ -8,7 +8,7 @@ import { addDecorators } from "./features/decorators";
 import { addHovers } from "./features/hover";
 
 export async function activate(context: vscode.ExtensionContext) {
-  console.log("Token CSS activated");
+  console.log("Breeze CSS activated");
 
   let didInit = false;
   async function init(doc?: vscode.TextDocument) {

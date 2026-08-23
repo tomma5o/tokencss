@@ -3,7 +3,7 @@ import postcss from "postcss";
 // @ts-expect-error
 import safe from "postcss-safe-parser";
 import valueParser from "postcss-value-parser";
-import { categorize, resolveTokensByScale } from "@tokencss/core";
+import { categorize, resolveTokensByScale } from "@breezecss/core";
 import { parse, walk } from "ultrahtml";
 
 import { isMarkupDoc, isStyleDoc } from "./utils";

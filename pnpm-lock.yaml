@@ -31,19 +31,19 @@ importers:
 
   demo:
     dependencies:
-      "@tokencss/core":
+      "@breezecss/core":
         specifier: workspace:*
         version: link:../packages/core
       astro:
         specifier: ^1.2.4
         version: 1.9.2(@types/node@20.19.43)
-      tokencss:
+      breezecss:
         specifier: workspace:*
         version: link:../packages/cli
 
   packages/cli:
     dependencies:
-      "@tokencss/core":
+      "@breezecss/core":
         specifier: workspace:*
         version: link:../core
 
@@ -55,7 +55,7 @@ importers:
 
   packages/vscode:
     devDependencies:
-      "@tokencss/core":
+      "@breezecss/core":
         specifier: workspace:*
         version: link:../core
       "@types/node":

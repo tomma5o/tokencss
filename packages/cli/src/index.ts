@@ -6,9 +6,9 @@ import {
   resolveExtends,
   resolveTokens,
   serializeTokensToCSS,
-} from "@tokencss/core";
+} from "@breezecss/core";
 
-export { deepMerge, loadConfig } from "@tokencss/core";
+export { deepMerge, loadConfig } from "@breezecss/core";
 
 export interface BuildOptions {
   /** Directory to resolve token.config.json from. Defaults to process.cwd(). */
