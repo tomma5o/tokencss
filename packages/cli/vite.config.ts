@@ -1,6 +1,8 @@
 import { defineConfig } from "vite";
+import dts from "vite-plugin-dts";
 
 export default defineConfig({
+  plugins: [dts({ include: ["src"] })],
   ssr: {
     // bundle runtime deps so the CLI ships fully self-contained
     noExternal: ["dlv"],

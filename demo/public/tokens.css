@@ -264,8 +264,8 @@
   --color-orange-8-rgb: 232, 89, 12;
   --color-orange-9: #d9480f;
   --color-orange-9-rgb: 217, 72, 15;
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
+  --space-2xs: .25rem;
+  --space-xs: .5rem;
   --space-sm: 1rem;
   --space-md: 1.25rem;
   --space-lg: 1.5rem;
@@ -298,12 +298,9 @@
   --shadow-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
   --shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
   --shadow-none: 0px 0px 0px 0px rgba(0, 0, 0, 0);
-  --font-sans:
-    system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
   --font-serif: ui-serif, serif;
-  --font-mono:
-    "Dank Mono", "Operator Mono", Inconsolata, "Fira Mono", ui-monospace, "SF Mono", Monaco,
-    "Droid Sans Mono", "Source Code Pro", monospace;
+  --font-mono: "Dank Mono", "Operator Mono", Inconsolata, "Fira Mono", ui-monospace, "SF Mono", Monaco, "Droid Sans Mono", "Source Code Pro", monospace;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-default: 1rem;
@@ -363,6 +360,5 @@
   --easing-back-out: cubic-bezier(0.34, 1.56, 0.64, 1);
   --easing-back-in-out: cubic-bezier(0.68, -0.6, 0.32, 1.6);
   --breezecss: 1;
-  --breezecss-media:
-    var(--media-sm), var(--media-md), var(--media-lg), var(--media-xl), var(--media-2xl);
+  --breezecss-media: var(--media-sm), var(--media-md), var(--media-lg), var(--media-xl), var(--media-2xl);
 }
