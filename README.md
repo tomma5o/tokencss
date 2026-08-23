@@ -14,15 +14,24 @@ npm install breezecss
 
 ## Usage
 
-Create a `token.config.json` in the root of your project, extending the built-in preset:
+The simplest setup needs no config at all — just build the default preset:
+
+```shell
+npx breezecss build
+```
+
+To customize the theme, create a `token.config.json` in the root of your project (see [Where the config lives](#where-the-config-lives) for alternatives):
 
 ```json
 {
-  "extends": ["breezecss/preset"]
+  "extends": ["breezecss/preset"],
+  "color": {
+    "brand": { "$value": "#5f3dc4" }
+  }
 }
 ```
 
-Then build your variables:
+Then rebuild your variables:
 
 ```shell
 npx breezecss build
@@ -92,7 +101,7 @@ Just want the default theme? The package ships a prebuilt `preset.css` — no bu
 
 ## Where the config lives
 
-Three options, in priority order:
+Config is **optional** — with no config at all, the default preset is used. When you do customize, three options in priority order:
 
 **1. Inline in the plugin** (Vite only):
 

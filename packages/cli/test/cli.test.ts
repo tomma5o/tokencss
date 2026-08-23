@@ -101,8 +101,16 @@ test("respects --out option", async () => {
   expect(outPath).toBe(join(dir, "dist/vars.css"));
 });
 
-test("loadConfig throws when token.config.json is missing", async () => {
-  await expect(loadConfig(dir)).rejects.toThrow(/token\.config\.json/);
+test("loadConfig falls back to the preset when no config exists", async () => {
+  const config = await loadConfig(dir);
+  expect(config.color.red["5"].$value).toBe("#ff6b6b");
+});
+
+test("build works with zero config files", async () => {
+  const outPath = await build({ cwd: dir });
+  const css = await readFile(outPath, "utf-8");
+  expect(css).toContain("--color-red-5: #ff6b6b;");
+  expect(css).toContain("--space-md: 1.25rem;");
 });
 
 test("loadConfig falls back to package.json#breezecss", async () => {
