@@ -8,7 +8,11 @@
     "breezecss": "./dist/cli.js"
   },
   "exports": {
-    ".": "./dist/index.js",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "style": "./preset.css",
+      "default": "./dist/index.js"
+    },
     "./preset": "./preset/token.config.json",
     "./scales": "./token.config.json",
     "./package.json": "./package.json",
