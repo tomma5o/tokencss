@@ -13,11 +13,12 @@ export default defineConfig({
       entry: {
         index: "src/index.ts",
         cli: "src/cli.ts",
+        vite: "src/vite.ts",
       },
       formats: ["es"],
     },
     rollupOptions: {
-      external: [/^node:/],
+      external: [/^node:/, "vite"],
       output: {
         banner: (chunk) => (chunk.name === "cli" ? "#!/usr/bin/env node" : ""),
       },

@@ -1,0 +1,39 @@
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, expect, test } from "vitest";
+import breezecss, { BREEZECSS_VIRTUAL_ID } from "../src/vite.js";
+
+let dir: string;
+
+beforeEach(async () => {
+  dir = await mkdtemp(join(tmpdir(), "breezecss-"));
+});
+
+afterEach(async () => {
+  await rm(dir, { recursive: true, force: true });
+});
+
+async function runPlugin(config: Record<string, any>) {
+  await writeFile(join(dir, "token.config.json"), JSON.stringify(config));
+  const plugin = breezecss({ cwd: dir });
+  (plugin as any).configResolved?.({ root: dir });
+  await (plugin as any).buildStart?.();
+  const resolved = (plugin as any).resolveId(BREEZECSS_VIRTUAL_ID);
+  return (plugin as any).load(resolved) as string;
+}
+
+test("virtual module emits token CSS", async () => {
+  const css = await runPlugin({
+    extends: ["breezecss/preset"],
+    color: { brand: { $value: "#5f3dc4" } },
+  });
+  expect(css).toContain("--color-red-5: #ff6b6b;");
+  expect(css).toContain("--color-brand: #5f3dc4;");
+});
+
+test("virtual module id resolves", () => {
+  const plugin = breezecss({ cwd: dir });
+  expect((plugin as any).resolveId(BREEZECSS_VIRTUAL_ID)).toBe("\0" + BREEZECSS_VIRTUAL_ID);
+  expect((plugin as any).resolveId("other")).toBeUndefined();
+});

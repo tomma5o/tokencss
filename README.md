@@ -58,6 +58,26 @@ CLI options:
 npx breezecss build --cwd ./my-project --out dist/vars.css
 ```
 
+## Vite plugin
+
+Using Vite (or any Vite-based framework)? Skip the manual build step — the same package ships a plugin that serves the tokens as a virtual module and regenerates them when `token.config.json` changes:
+
+```js
+// vite.config.js
+import breezecss from "breezecss/vite";
+
+export default {
+  plugins: [breezecss()],
+};
+```
+
+```js
+// your app entry (e.g. main.js)
+import "virtual:breezecss";
+```
+
+That's it — tokens hot-reload on config changes, no `tokens.css` file to manage.
+
 ## Configuration
 
 Your `token.config.json` follows the DTCG format: tokens carry `$value`, `$type`, and optional `$description`/`$extensions`. Group-level `$type` is inherited by nested tokens.
