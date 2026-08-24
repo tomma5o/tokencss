@@ -1,0 +1,60 @@
+{
+  "media": {
+    "$type": "media"
+  },
+  "color": {
+    "$type": "color"
+  },
+  "space": {
+    "$type": "dimension",
+    "$extensions": { "com.breezecss.scale": "space" }
+  },
+  "size": {
+    "$type": "dimension",
+    "$extensions": { "com.breezecss.scale": "size" }
+  },
+  "width": {
+    "$type": "dimension",
+    "$extensions": { "com.breezecss.scale": "width" }
+  },
+  "height": {
+    "$type": "dimension",
+    "$extensions": { "com.breezecss.scale": "height" }
+  },
+  "radius": {
+    "$type": "dimension"
+  },
+  "shadow": {
+    "$type": "shadow"
+  },
+  "font": {
+    "$type": "font"
+  },
+  "font-size": {
+    "$type": "dimension",
+    "$extensions": {
+      "com.breezecss.scale": "font-size"
+    }
+  },
+  "font-weight": {
+    "$type": "number",
+    "$extensions": {
+      "com.breezecss.scale": "font-weight"
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "$extensions": {
+      "com.breezecss.scale": "line-height"
+    }
+  },
+  "letter-spacing": {
+    "$type": "dimension",
+    "$extensions": {
+      "com.breezecss.scale": "letter-spacing"
+    }
+  },
+  "easing": {
+    "$type": "cubic-bezier"
+  }
+}

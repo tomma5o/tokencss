@@ -1,22 +1,19 @@
 ---
-import { tokens } from "@tokencss/core";
-
 interface Props {
   color?: "blue" | "red" | "green";
 }
 
-const { color } = Astro.props;
+const { color = "blue" } = Astro.props;
 ---
 
 <div class="box"></div>
 
-<style define:vars={tokens({ color: `${color}.6` })}>
+<style define:vars={{ color: `var(--color-${color}-6)` }}>
   .box {
-    --size: 4xl;
     background: var(--color);
-    width: var(--size);
-    height: var(--size);
-    box-shadow: xl;
-    border-radius: lg;
+    width: var(--size-4xl);
+    height: var(--size-4xl);
+    box-shadow: var(--shadow-xl);
+    border-radius: var(--radius-lg);
   }
 </style>

@@ -1,4 +1,4 @@
 packages:
-  - 'packages/**'
-  - 'demo'
-  - '!**/test/**'
+  - "packages/**"
+  - "demo"
+  - "!**/test/**"

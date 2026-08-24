@@ -1,0 +1,57 @@
+{
+  "name": "breezecss",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Opinionated design token theme and CLI compiler: token.config.json in, tokens.css out.",
+  "bin": {
+    "breezecss": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "style": "./preset.css",
+      "default": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
+    "./preset": "./preset/token.config.json",
+    "./scales": "./token.config.json",
+    "./preset.css": "./preset.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "preset",
+    "preset.css",
+    "token.config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build && node scripts/gen-preset.mjs"
+  },
+  "keywords": [
+    "design-tokens",
+    "dtcg",
+    "css",
+    "custom-properties"
+  ],
+  "devDependencies": {
+    "vite-plugin-dts": "^5.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomma5o/tokencss.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/tomma5o/tokencss",
+  "bugs": "https://github.com/tomma5o/tokencss/issues",
+  "engines": {
+    "node": ">=20"
+  },
+  "types": "./dist/index.d.ts"
+}
