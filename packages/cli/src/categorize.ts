@@ -85,8 +85,8 @@ const scales: Partial<Record<Scale, string[]>> = {
   font: ["f", "font", "font-family"],
   "font-size": ["fs", "font-size"],
   "font-weight": ["fw", "weight", "font-weight"],
-  "font-leading": ["lh", "line-height", "leading"],
-  "font-tracking": ["ls", "letter-spacing", "tracking"],
+  "line-height": ["lh", "line-height", "leading"],
+  "letter-spacing": ["ls", "letter-spacing", "tracking"],
 };
 
 const properties = new Map([
@@ -135,7 +135,9 @@ export function getTokensForProperty(
   return tokens.flat(1) as any;
 }
 
-const cache = new Map();
+// Cache is keyed per scales object so different configs in one process
+// never share stale categorizations, and entries die with the config.
+const cache = new WeakMap<object, Map<string, Scale | undefined>>();
 export function categorize(
   property: string,
   value: string,
@@ -145,14 +147,23 @@ export function categorize(
   if (value.charAt(0) === "-" && value.charAt(1) === "-") {
     return;
   }
-  const cacheKey = `${property}:${value}`;
   // normalize custom property declarations
   if (property.charAt(0) === "-" && property.charAt(1) === "-") {
     property = property.slice(2);
   }
-  if (cache.has(cacheKey)) {
-    return cache.get(cacheKey);
+  const cacheKey = `${property}:${value}`;
+  let cacheForCtx = cache.get(ctx.scales);
+  if (cacheForCtx?.has(cacheKey)) {
+    return cacheForCtx.get(cacheKey);
   }
+  if (!cacheForCtx) {
+    cacheForCtx = new Map();
+    cache.set(ctx.scales, cacheForCtx);
+  }
+  const remember = (scale: Scale | undefined) => {
+    cacheForCtx.set(cacheKey, scale);
+    return scale;
+  };
   if (properties.has(property)) {
     const scales = properties.get(property)!;
     for (const [scale, values] of Object.entries(ctx.scales).sort(([nameA], [nameB]) => {
@@ -165,19 +176,17 @@ export function categorize(
       if (!scales.includes(scale)) continue;
       const hasValue = Array.isArray(values) ? values.includes(value) : value in values;
       if (hasValue) {
-        cache.set(cacheKey, scale);
-        return scale as Scale;
+        return remember(scale as Scale);
       }
     }
   } else {
     for (const [scale, props] of Object.entries(scales)) {
       for (const p of props) {
         if (property === p) {
-          cache.set(cacheKey, scale);
-          return scale as Scale;
+          return remember(scale as Scale);
         }
       }
     }
   }
-  cache.set(cacheKey, undefined);
+  return remember(undefined);
 }

@@ -32,9 +32,10 @@
     "build:ci:node": "pnpm run build"
   },
   "devDependencies": {
-    "breezecss": "workspace:*",
     "@types/node": "^16.11.7",
     "@types/vscode": "^1.42.0",
+    "breezecss": "workspace:*",
+    "esbuild": "^0.25.0",
     "postcss": "^8.4.6",
     "postcss-safe-parser": "^6.0.0",
     "postcss-value-parser": "^4.2.0",

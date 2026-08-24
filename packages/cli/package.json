@@ -13,11 +13,14 @@
       "style": "./preset.css",
       "default": "./dist/index.js"
     },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
     "./preset": "./preset/token.config.json",
     "./scales": "./token.config.json",
-    "./package.json": "./package.json",
-    "./vite": "./dist/vite.js",
-    "./preset.css": "./preset.css"
+    "./preset.css": "./preset.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -50,12 +53,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tomma5o/tokencss.git",
+    "url": "git+https://github.com/tomma5o/tokencss.git",
     "directory": "packages/cli"
   },
   "homepage": "https://github.com/tomma5o/tokencss",
   "bugs": "https://github.com/tomma5o/tokencss/issues",
   "engines": {
     "node": ">=20"
-  }
+  },
+  "types": "./dist/index.d.ts"
 }

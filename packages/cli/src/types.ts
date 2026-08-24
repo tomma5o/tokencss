@@ -22,8 +22,8 @@ export type Scale =
   | "font"
   | "font-size"
   | "font-weight"
-  | "font-leading"
-  | "font-tracking"
+  | "line-height"
+  | "letter-spacing"
   | "easing"
   | "media"
   | "unknown";

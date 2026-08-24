@@ -393,7 +393,7 @@
     "extrabold": { "$value": 800 },
     "black": { "$value": 900 }
   },
-  "font-leading": {
+  "line-height": {
     "none": { "$value": 1 },
     "tight": { "$value": 1.25 },
     "snug": { "$value": 1.375 },
@@ -401,7 +401,7 @@
     "relaxed": { "$value": 1.625 },
     "loose": { "$value": 2 }
   },
-  "font-tracking": {
+  "letter-spacing": {
     "$type": "dimension",
     "tighter": { "$value": "-0.05em" },
     "tight": { "$value": "-0.025em" },

@@ -9,7 +9,7 @@ export async function addHovers(
 ): Promise<vscode.Disposable> {
   const scales = await resolveTokensByScale(config);
   const provider = vscode.languages.registerHoverProvider(
-    { scheme: "file", language: "astro" },
+    { scheme: "file" },
     {
       async provideHover(doc, position, _token) {
         if (!isSupportedDoc(doc)) return;
@@ -41,7 +41,7 @@ export async function addHovers(
         if (!match) return;
 
         return new vscode.Hover(
-          getDescription(match, scales[match.scale as keyof typeof scales][match.value]),
+          getDescription(match, scales[match.scale as keyof typeof scales]?.[match.value]),
         );
       },
     },

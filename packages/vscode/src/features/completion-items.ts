@@ -10,7 +10,7 @@ export async function addCompletionItems(
 ): Promise<vscode.Disposable> {
   const scales = await resolveTokensByScale(config);
   const provider = vscode.languages.registerCompletionItemProvider(
-    { scheme: "file", language: "astro" },
+    { scheme: "file" },
     {
       async provideCompletionItems(doc, position, token, context) {
         const completionItems: vscode.CompletionItem[] = [];

@@ -1,16 +1,14 @@
 ---
-import { tokens } from "breezecss";
-
 interface Props {
   color?: "blue" | "red" | "green";
 }
 
-const { color } = Astro.props;
+const { color = "blue" } = Astro.props;
 ---
 
 <div class="box"></div>
 
-<style define:vars={tokens({ color: `${color}.6` })}>
+<style define:vars={{ color: `var(--color-${color}-6)` }}>
   .box {
     background: var(--color);
     width: var(--size-4xl);

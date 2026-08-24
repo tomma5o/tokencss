@@ -23,3 +23,14 @@ test("size", () => {
   });
   expect(result).toBe("size");
 });
+
+test("cache is scoped per scales object (config identity)", () => {
+  // compound property: categorization depends on which scales the config has
+  const configA = { scales: { color: ["red"], space: [] } };
+  const configB = { scales: { color: [], space: [] } };
+  expect(categorize("box-shadow", "red", configA)).toBe("color");
+  // same property:value against a config without the scale must not hit config A's cache
+  expect(categorize("box-shadow", "red", configB)).toBe(undefined);
+  // repeated calls on the same config still hit the cache
+  expect(categorize("box-shadow", "red", configA)).toBe("color");
+});
