@@ -49,6 +49,21 @@ test('bare "breezecss" resolves from CSS importers only', () => {
   expect(resolve("breezecss")).toBeUndefined();
 });
 
+test('@import "breezecss" without semicolon is fixed in transform', () => {
+  const plugin = breezecss({ cwd: dir });
+  const transform = (code: string, id: string) => (plugin as any).transform(code, id);
+  expect(transform('@import "breezecss"\n\n.box {}', "/app/src/style.css")).toBe(
+    '@import "breezecss";\n\n.box {}',
+  );
+  expect(transform("@import 'breezecss'\n.box {}", "/app/src/style.css")).toBe(
+    '@import "breezecss";\n.box {}',
+  );
+  // already-terminated imports are untouched
+  expect(transform('@import "breezecss";\n.box {}', "/app/src/style.css")).toBeUndefined();
+  // non-CSS files are untouched
+  expect(transform('@import "breezecss"', "/app/src/main.js")).toBeUndefined();
+});
+
 test("inline config option skips file lookup", async () => {
   const plugin = breezecss({
     cwd: dir, // no token.config.json here on purpose

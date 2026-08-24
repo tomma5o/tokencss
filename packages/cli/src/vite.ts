@@ -70,6 +70,16 @@ export default function breezecss(options: BreezecssViteOptions = {}): Plugin {
 
   return {
     name: "breezecss",
+    enforce: "pre",
+    transform(code, id) {
+      // postcss requires @import to end with `;` — tolerate a missing one so
+      // `@import "breezecss"` without semicolon doesn't produce
+      // "Child nodes are attached to it" errors.
+      if (!/\.(css|pcss|postcss)(\?|$)/.test(id)) return;
+      if (!code.includes('@import "breezecss"') && !code.includes("@import 'breezecss'")) return;
+      const fixed = code.replace(/@import\s+(["'])breezecss\1(?!\s*;)/g, '@import "breezecss";');
+      return fixed === code ? undefined : fixed;
+    },
     configResolved(config) {
       root = config.root;
     },

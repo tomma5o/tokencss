@@ -40,14 +40,6 @@
     "css",
     "custom-properties"
   ],
-  "peerDependencies": {
-    "vite": ">=5"
-  },
-  "peerDependenciesMeta": {
-    "vite": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "vite-plugin-dts": "^5.0.3"
   },
