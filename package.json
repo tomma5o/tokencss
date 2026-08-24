@@ -34,19 +34,5 @@
         "postcss-*"
       ]
     }
-  },
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./vite": {
-      "types": "./dist/vite.d.ts",
-      "default": "./dist/vite.js"
-    },
-    "./preset": "./preset/token.config.json",
-    "./scales": "./token.config.json",
-    "./package.json": "./package.json"
-  },
-  "types": "./dist/index.d.ts"
+  }
 }

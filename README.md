@@ -150,7 +150,7 @@ Your `token.config.json` follows the DTCG format: tokens carry `$value`, `$type`
 
 > **Note**: Legacy configs using the old draft keys (`value`, `type`, `description`, `extensions`) are still accepted and normalized automatically — but prefer the `$`-prefixed keys.
 
-You may either extend our built-in [Preset](packages/core/preset/token.config.json)...
+You may either extend our built-in [Preset](packages/cli/preset/token.config.json)...
 
 ```json
 {
@@ -175,7 +175,7 @@ Or create your own file from scratch — no `extends` needed, just declare group
 }
 ```
 
-For the full list of preset scales and values, see the [preset source](packages/core/preset/token.config.json).
+For the full list of preset scales and values, see the [preset source](packages/cli/preset/token.config.json).
 
 ## Overriding and extending
 

@@ -25,7 +25,12 @@ export function serializeTokensToCSS(tokens: Tokens) {
     }
     sheet += `\n  ${key}: ${value};`;
     if (token.$type === "color") {
-      sheet += `\n  ${key}-rgb: ${hexToRGBList(value)};`;
+      const rgb = hexToRGBList(value);
+      // Only hex colors get an -rgb companion; other notations (oklch, hsl,
+      // named colors) already support modern alpha syntax natively.
+      if (rgb !== undefined) {
+        sheet += `\n  ${key}-rgb: ${rgb};`;
+      }
     }
   }
   sheet += `\n  --breezecss: 1;`;
@@ -72,36 +77,44 @@ function serializeShadow(composite: {
   spread?: Record<string, any> | string;
   opacity?: Record<string, any> | string;
 }) {
-  let result = "";
+  const parts: string[] = [];
   for (const key of ["offset-x", "offset-y", "blur", "spread"] as const) {
     const token = composite[key];
-    if (typeof token === "object" && token?.$path) {
-      result += `var(${pathToVarName(token.$path)})`;
+    if (token === undefined || token === null) continue;
+    if (typeof token === "object" && token.$path) {
+      parts.push(`var(${pathToVarName(token.$path)})`);
+    } else if (typeof token === "object" && "$value" in token) {
+      parts.push(`${(token as any).$value}`);
     } else {
-      result += ` ${token}`;
+      parts.push(`${token}`);
     }
   }
   const color = composite["color"];
-  result += ` rgba(`;
+  let colorPart: string;
   if (typeof color === "object" && color.$path) {
-    result += `var(${pathToVarName(color.$path)}-rgb)`;
+    colorPart = `var(${pathToVarName(color.$path)}-rgb)`;
+  } else if (typeof color === "object" && color && "$value" in color) {
+    colorPart = hexToRGBList((color as any).$value) ?? "0, 0, 0";
   } else {
-    result += `${hexToRGBList(color as string)}`;
+    colorPart = hexToRGBList(color as string) ?? "0, 0, 0";
   }
-  result += ", ";
   const opacity = composite["opacity"] ?? "1";
+  let opacityPart: string;
   if (typeof opacity === "object" && opacity.$path) {
-    result += `var(${pathToVarName(opacity.$path)})`;
+    opacityPart = `var(${pathToVarName(opacity.$path)})`;
+  } else if (typeof opacity === "object" && opacity && "$value" in opacity) {
+    opacityPart = `${(opacity as any).$value}`;
   } else {
-    result += `${opacity}`;
+    opacityPart = `${opacity}`;
   }
-
-  result += `)`;
-  return result.trim();
+  parts.push(`rgba(${colorPart}, ${opacityPart})`);
+  return parts.join(" ");
 }
 
-function hexToRGBList(h: string) {
+function hexToRGBList(h: string): string | undefined {
   if (typeof h !== "string") return;
+  // Only plain hex colors (#rgb, #rgba, #rrggbb, #rrggbbaa) can be converted.
+  if (!/^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(h)) return;
   h = h.slice(1);
   let r = "0",
     g = "0",

@@ -130,6 +130,24 @@ test("loadConfig falls back to package.json#breezecss", async () => {
   expect(config.color.red["5"].$value).toBe("#ff6b6b");
 });
 
+test("circular extends throws a named error", async () => {
+  await writeFile(join(dir, "a.json"), JSON.stringify({ extends: ["./b.json"] }));
+  await writeFile(join(dir, "b.json"), JSON.stringify({ extends: ["./a.json"] }));
+  await writeFile(join(dir, "token.config.json"), JSON.stringify({ extends: ["./a.json"] }));
+  await expect(build({ cwd: dir })).rejects.toThrow(/Circular extends/);
+});
+
+test("missing extends file throws with the file path", async () => {
+  await writeFile(join(dir, "token.config.json"), JSON.stringify({ extends: ["./nope.json"] }));
+  await expect(build({ cwd: dir })).rejects.toThrow(/nope\.json/);
+});
+
+test("invalid JSON extends throws with the file path", async () => {
+  await writeFile(join(dir, "bad.json"), "{ not json");
+  await writeFile(join(dir, "token.config.json"), JSON.stringify({ extends: ["./bad.json"] }));
+  await expect(build({ cwd: dir })).rejects.toThrow(/bad\.json/);
+});
+
 test("token.config.json wins over package.json#breezecss", async () => {
   await writeFile(
     join(dir, "package.json"),

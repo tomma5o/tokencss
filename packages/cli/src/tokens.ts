@@ -145,10 +145,18 @@ function deriveTokenType(token: Token, tokens: Record<string, any>): Token {
 }
 
 function deriveTokenValueFromCustomType(token: Token, tokens: Record<string, any>): Token {
-  const type = resolveToken(token.$type.slice(1, -1), tokens)!;
+  const type = resolveToken(token.$type.slice(1, -1), tokens);
+  if (!type || typeof type.$value !== "object" || type.$value === null) {
+    throw new Error(
+      `Token "${token.$path}": custom type ${token.$type} not found or not a typedef`,
+    );
+  }
+  const typedefs = type.$value as Record<string, any>;
 
+  // composite entries are built fresh so the caller's config is never mutated
   function resolveCompositeValue(composite: Record<string, any>) {
-    for (const [typekey, typedef] of Object.entries(type.$value)) {
+    const out: Record<string, any> = {};
+    for (const [typekey, typedef] of Object.entries(typedefs)) {
       const value = composite[typekey];
       let result = { $value: value };
       // typedef entries are schema definitions — normalize legacy keys shallowly
@@ -159,9 +167,9 @@ function deriveTokenValueFromCustomType(token: Token, tokens: Record<string, any
           Object.assign(result, alias);
         }
       }
-      composite[typekey] = result;
+      out[typekey] = result;
     }
-    return composite;
+    return out;
   }
   if (Array.isArray(token.$value)) {
     token.$value = (token.$value as any).map((composite: Record<string, any>) =>
@@ -210,7 +218,11 @@ function deriveTokenExtensions(token: Token, tokens: Record<string, any>): Token
   return token;
 }
 
-export function resolveToken(name: string, tokens: Record<string, any>): Token | undefined {
+export function resolveToken(
+  name: string,
+  tokens: Record<string, any>,
+  resolving: Set<string> = new Set(),
+): Token | undefined {
   const found = dlv(tokens, name) as Token | undefined;
   if (!found) return;
   // Clone so normalization metadata ($path, $type, $scale, ...) never
@@ -224,8 +236,18 @@ export function resolveToken(name: string, tokens: Record<string, any>): Token |
     token.$value.startsWith("{") &&
     token.$value.endsWith("}")
   ) {
-    const target = resolveToken(token.$value.slice(1, -1), tokens);
-    if (!target) return;
+    const aliasPath = token.$value.slice(1, -1);
+    if (resolving.has(name)) {
+      throw new Error(
+        `Circular alias detected: ${[...resolving, name].join(" -> ")} -> ${aliasPath}`,
+      );
+    }
+    resolving.add(name);
+    const target = resolveToken(aliasPath, tokens, resolving);
+    resolving.delete(name);
+    if (!target) {
+      throw new Error(`Token "${name}": alias "${token.$value}" does not resolve to a token`);
+    }
     // Clone so the aliased token keeps its own $path.
     return { ...target, $alias: target.$path, $path: name };
   }

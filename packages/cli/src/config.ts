@@ -31,12 +31,23 @@ export function deepMerge<T>(base: T, override: any): T {
 }
 
 async function loadJson(path: string): Promise<Record<string, any>> {
-  return JSON.parse(await readFile(path, "utf-8"));
+  let text: string;
+  try {
+    text = await readFile(path, "utf-8");
+  } catch {
+    throw new Error(`Config file not found: ${path}`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`Invalid JSON in ${path}: ${error instanceof Error ? error.message : error}`);
+  }
 }
 
 export async function resolveExtends(
   config: Record<string, any>,
   fromDir: string,
+  resolving: string[] = [],
 ): Promise<Record<string, any>> {
   const { extends: extendList, ...rest } = config;
   let merged: Record<string, any> = {};
@@ -49,7 +60,10 @@ export async function resolveExtends(
       base = await loadJson(SCALES_PATH);
     } else {
       const path = resolve(fromDir, id);
-      base = await resolveExtends(await loadJson(path), dirname(path));
+      if (resolving.includes(path)) {
+        throw new Error(`Circular extends detected: ${[...resolving, path].join(" -> ")}`);
+      }
+      base = await resolveExtends(await loadJson(path), dirname(path), [...resolving, path]);
     }
     merged = deepMerge(merged, base);
   }

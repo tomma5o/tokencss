@@ -22,8 +22,10 @@
   "files": [
     "dist",
     "preset",
+    "preset.css",
     "token.config.json",
-    "preset.css"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "dev": "vite build --watch",
@@ -45,5 +47,15 @@
   },
   "devDependencies": {
     "vite-plugin-dts": "^5.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tomma5o/tokencss.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/tomma5o/tokencss",
+  "bugs": "https://github.com/tomma5o/tokencss/issues",
+  "engines": {
+    "node": ">=20"
   }
 }
